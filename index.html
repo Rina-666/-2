@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение автомобилей премиум-класса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            border-radius: 15px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.1em;
+        }
+
+        caption {
+            font-size: 2em;
+            font-weight: bold;
+            padding: 25px;
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        thead {
+            background: linear-gradient(45deg, #ff8fab, #ffb6c1);
+        }
+
+        th {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fff5f7;
+        }
+
+        tbody tr:hover {
+            background-color: #ffe4e9;
+            transition: background-color 0.3s ease;
+        }
+
+        td {
+            padding: 18px;
+            border: 1px solid #ffd1dc;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffebf0, #ffe4e9);
+            text-align: left;
+        }
+
+        tfoot td {
+            background: linear-gradient(45deg, #ffb6c1, #ffd1dc);
+            text-align: center;
+            font-weight: bold;
+            padding: 20px;
+            font-size: 1.1em;
+        }
+
+        mark {
+            background: linear-gradient(45deg, #ffb6c1, #ffb6c1);
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: #2c3e50;
+        }
+
+        .car-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        details {
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+            border-radius: 15px;
+            padding: 0;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        summary {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #d63384;
+            cursor: pointer;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 2px solid #ff8fab;
+            list-style: none;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        summary::after {
+            content: '▼';
+            float: right;
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        details div {
+            padding: 20px;
+        }
+
+        .price-highlight {
+            background: #ff4081;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .car-specs {
+            margin-top: 15px;
+        }
+
+        .car-specs p {
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ff8fab;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .car-details {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 12px;
+                font-size: 1em;
+            }
+            
+            caption {
+                font-size: 1.6em;
+                padding: 15px;
+            }
+        }
+
+        .brand-logo {
+            font-size: 1.5em;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .image-link {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+}
+
+.image-link:hover {
+    transform: translateY(-10px);
+}
+
+.clickable-image {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Сравнение автомобилей премиум-класса</h1>
+           
+        </header>
+
+        <div class="comparison-table">
+            <table>
+                <caption>Сравнительная таблица характеристик</caption>
+                
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Lamborghini</th>
+                        <th>Voyah</th>
+                        <th>Jaguar</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    <tr>
+                        <td>Самая дорогая модель</td>
+                        <td><mark>$650,000</mark></td>
+                        <td>$95,000</td>
+                        <td>$85,000</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Самая дешёвая модель</td>
+                        <td>$540,000</td>
+                        <td><mark>$68,000</mark></td>
+                        <td>$55,000</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Двигатель</td>
+                        <td><mark>6.5L V12 + 3 электродвигателя</mark></td>
+                        <td>Электрический двигатель</td>
+                        <td>2.0L / 3.0L бензин/дизель</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Расход топлива</td>
+                        <td>20 л/100км</td>
+                        <td><mark>22 кВт·ч/100км</mark></td>
+                        <td><mark>9 л/100км</mark></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Разгон 0-100 км/ч</td>
+                        <td><mark>2.5 сек</mark></td>
+                        <td>5.9 сек</td>
+                        <td>5.8 сек</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Экологические сертификаты</td>
+                        <td>Euro 6</td>
+                        <td><mark>Zero Emission</mark></td>
+                        <td>Euro 6d</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Гарантийный срок</td>
+                        <td>3 года / 100,000 км</td>
+                        <td><mark>8 лет / 150,000 км</mark></td>
+                        <td>3 года / безлимит</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Максимальная скорость</td>
+                        <td><mark>350 км/ч</mark></td>
+                        <td>200 км/ч</td>
+                        <td>250 км/ч</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Тип коробки передач</td>
+                        <td>Автоматическая</td>
+                        <td>Автоматическая</td>
+                        <td>Автоматическая</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Количество передач</td>
+                        <td>8</td>
+                        <td><mark>1</mark></td>
+                        <td>8</td>
+                    </tr>
+                </tbody>
+                
+                <tfoot>
+                    <tr>
+                        <td colspan="4">
+                            <center>Все данные приведены в стандартных единицах измерения</center>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="car-details">
+    <details>
+        <summary>♡💗♡ Lamborghini</summary>
+        <div>
+            <img src="laba2.jpg" alt="Lamborghini Revuelto" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin: 15px 0;">
+            <p>Итальянский производитель спортивных автомобилей, известный своими инновационными технологиями и эксклюзивным дизайном.</p>
+            <div class="car-specs">
+                <p><strong>Модельный ряд:</strong> Revuelto, Aventador, Huracán, Urus</p>
+                <p><strong>Мощность:</strong> до 1015 л.с. (Revuelto)</p>
+                <p><strong>Особенности:</strong> Гибридные технологии, карбоновые кузова, эксклюзивный дизайн</p>
+           
+<a href="https://www.youtube.com/watch?v=u1AvVip1oIk&source_ve_path=OTY3MTQ" 
+   target="_blank" 
+   class="image-link">
+    <img src="бант.png" 
+         alt="Описание картинки" 
+         class="clickable-image">
+</a>
+            </div>
+        </div>
+    </details>
+    
+    <details>
+        <summary> ♡🌸♡ Voyah</summary>
+        <div>
+            <img src="2222.jpg" alt="Voyah Dream" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin: 15px 0;">
+            <p>Китайский премиальный бренд электромобилей, принадлежащий компании Dongfeng Motor Corporation, основанной в 1969 году.</p>
+            <div class="car-specs">
+                <p><strong>Модельный ряд:</strong> Dream, Free, Passion</p>
+                <p><strong>Запас хода:</strong> до 605 км</p>
+                <p><strong>Особенности:</strong> Электрические силовые установки, передовые технологии, роскошные интерьеры</p>
+            
+<a href="https://www.youtube.com/watch?v=9Uhst6ROiAA&source_ve_path=OTY3MTQ" 
+   target="_blank" 
+   class="image-link">
+    <img src="бант.png" 
+         alt="Описание картинки" 
+         class="clickable-image">
+</a>
+            </div>
+        </div>
+    </details>
+    
+    <details>
+        <summary>♡🎀♡ Jaguar</summary>
+        <div>
+            <img src="jaga.jpg" alt="Jaguar F-Pace" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin: 15px 0;">
+            <p>Британский производитель роскошных автомобилей, известный своим элегантным дизайном и спортивными характеристиками.</p>
+            <div class="car-specs">
+                <p><strong>Модельный ряд:</strong> F-Pace, E-Pace, I-Pace, XF</p>
+                <p><strong>Двигатели:</strong> Бензин, дизель и тд.</p>
+                <p><strong>Особенности:</strong> Спортивный характер, премиальная отделка, современные технологии</p>
+             
+<a href="https://www.youtube.com/watch?v=chDokofXhV0" 
+   target="_blank" 
+   class="image-link">
+    <img src="бант.png" 
+         alt="Описание картинки" 
+         class="clickable-image">
+</a>
+            </div>
+        </div>
+        
+    </details>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const detailsElements = document.querySelectorAll('details');
+        let isFirstInteraction = true;
+        
+        detailsElements.forEach(detail => {
+            detail.addEventListener('click', function() {
+                if (isFirstInteraction) {
+                    // При первом клике закрываем все другие вкладки
+                    detailsElements.forEach(otherDetail => {
+                        if (otherDetail !== this) {
+                            otherDetail.open = false;
+                        }
+                    });
+                    // Открываем только текущую вкладку
+                    this.open = true;
+                    isFirstInteraction = false;
+                }
+            });
+        });
+    });
+</script>
